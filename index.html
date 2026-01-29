@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Generator | jotacazinho</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <div class="color-circle c1"></div>
+                        <div class="color-circle c2"></div>
+                        <div class="color-circle c3"></div>
+                    </div>
+                    <h1>Color Palette Generator</h1>
+                </div>
+                <p class="subtitle">Crie paletas de cores incríveis com um clique</p>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button class="btn-generate" id="generateBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+                Gerar Nova Paleta
+            </button>
+            <button class="btn-save" id="saveBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Salvar Paleta
+            </button>
+        </div>
+
+        <div class="palette" id="palette">
+            <!-- As cores serão inseridas aqui via JavaScript -->
+        </div>
+
+        <div class="info-panel">
+            <div class="tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Pressione <kbd>Espaço</kbd> para gerar nova paleta</span>
+            </div>
+            <div class="tip">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Clique em uma cor para copiar o código HEX</span>
+            </div>
+        </div>
+
+        <div class="saved-palettes" id="savedPalettes">
+            <h2>Paletas Salvas</h2>
+            <div class="saved-list" id="savedList">
+                <div class="empty-saved">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    <p>Nenhuma paleta salva ainda</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Desenvolvido com 🎨 por <a href="https://github.com/jotacazinho" target="_blank">@jotacazinho</a></p>
+            <div class="footer-tip">
+                <p>Ideal para designers, desenvolvedores e criativos</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toastMessage">Cor copiada!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
